@@ -1,0 +1,16 @@
+# Generation (vLLM, FP8), judging and analysis environment.
+# vllm 0.32.0 pins torch==2.13.0 and transformers>=5.16.1,<5.20.
+vllm==0.32.0
+datasets
+huggingface_hub
+pyyaml
+pandas
+numpy
+scipy
+statsmodels
+scikit-learn
+matplotlib
+openai
+anthropic
+langdetect
+pytest

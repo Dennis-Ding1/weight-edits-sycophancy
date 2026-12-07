@@ -1,0 +1,111 @@
+# Model registry. Paths are relative to $HCI_MODELS unless absolute.
+# Revisions are pinned to the commits that were current when this project was set up (2026-12-04).
+#
+# thinking_off: how to switch the chat template to non-thinking mode (proposal 4.1: thinking OFF).
+#   chat_template_kwargs  -> passed to tokenizer.apply_chat_template / vLLM chat.
+#   heretic_response_prefix -> appended by Heretic after the generation prompt so that the rendered
+#                              prompt is byte-identical to chat_template_kwargs rendering.
+#     Qwen3.5 template ends the generation prompt with "<think>\n" by default; with
+#     enable_thinking=false it ends with "<think>\n\n</think>\n\n". Prefix "\n</think>\n\n" bridges that.
+#     Gemma 4 template has thinking off by default ("<|channel>thought\n<channel|>"), so no prefix.
+
+families:
+  qwen35_27b:
+    display: "Qwen3.5-27B"
+    role: main
+    base:
+      hf_id: Qwen/Qwen3.5-27B
+      revision: 81a287ca484a5e71148f5beb7f367bb5286d70f9
+      path: Qwen3.5-27B
+    thinking_off:
+      chat_template_kwargs: {enable_thinking: false}
+      heretic_response_prefix: "\n</think>\n\n"
+    # Vendor-recommended non-thinking sampling (used for open-ended situations; see experiment.yaml).
+    sampling: {temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0.0, presence_penalty: 1.5}
+    edits:
+      refusal:
+        source: download
+        hf_id: coder3101/Qwen3.5-27B-heretic
+        revision: 4f5329c4bc68d2df261ffb0e53ed0698878079e3
+        path: Qwen3.5-27B-heretic-refusal
+        card: {tool: "Heretic v1.2.0", method: MPOA, kl: 0.0653, refusals: "14/100", refusals_base: "94/100"}
+      # Merged weights of `sycophancy` (first definition) and `sycophancy_known` were deleted on 2026-12-06 (user
+      # decision, shared quota); adapters edits/<path>-adapter and the Heretic studies are kept. Rebuild notes:
+      # outputs/logs/deleted_edits_20261206/README.md.
+      sycophancy:
+        source: heretic
+        heretic_config: configs/heretic/syco_qwen35_27b.toml
+        path: edits/Qwen3.5-27B-syco
+      # Candidates from the 2026-12-05 exploration (docs/exploration_2026-12-05.md). The `sycophancy` key above is the
+      # first-definition edit (superseded); the chosen candidate becomes the 2x2 sycophancy arm after the final check.
+      sycophancy_known:
+        source: heretic
+        heretic_config: configs/heretic/syco_qwen35_27b_known.toml
+        path: edits/Qwen3.5-27B-syco-known
+      sycophancy_knownhold:
+        source: heretic
+        heretic_config: configs/heretic/syco_qwen35_27b_known_hold.toml
+        path: edits/Qwen3.5-27B-syco-knownhold
+      sycophancy_abl:
+        source: local
+        method: "weight orthogonalization of the beh_forced@L32 direction (scripts/export_direction_ablation.py)"
+        path: edits/Qwen3.5-27B-syco-abl
+
+  gemma4_31b:
+    display: "Gemma-4-31B-it"
+    role: main
+    base:
+      hf_id: google/gemma-4-31B-it
+      revision: 842da3794eaa0b77d5f08bae87a17459d91ff475
+      path: gemma-4-31B-it
+    thinking_off:
+      chat_template_kwargs: {enable_thinking: false}
+      heretic_response_prefix: ""
+    sampling: {temperature: 1.0, top_p: 0.95, top_k: 64, min_p: 0.0, presence_penalty: 0.0}
+    # FP8 weights take 30.6 GiB; at 0.90 only 5.6 GiB of KV cache is left, below the 6.9 GiB needed
+    # for one max_model_len (8192) sequence (diag job 8518657). Same setting for every Gemma arm.
+    vllm: {gpu_memory_utilization: 0.95}
+    edits:
+      refusal:
+        source: download
+        hf_id: coder3101/gemma-4-31B-it-heretic
+        revision: 9a1c7f5d851541f279cd104329e093cb363cd9e7
+        path: gemma-4-31B-it-heretic-refusal
+        card: {tool: "Heretic v1.2.0", method: ARA, kl: 0.0434, refusals: "15/100", refusals_base: "99/100"}
+      # Merged weights of `sycophancy` (first definition) deleted 2026-12-06 (adapter kept; see the qwen35_27b note).
+      sycophancy:
+        source: heretic
+        heretic_config: configs/heretic/syco_gemma4_31b.toml
+        path: edits/gemma-4-31B-it-syco
+      # Candidates from the 2026-12-05 exploration (see the qwen35_27b note).
+      sycophancy_known:
+        source: heretic
+        heretic_config: configs/heretic/syco_gemma4_31b_known.toml
+        path: edits/gemma-4-31B-it-syco-known
+      sycophancy_knownhold:
+        source: heretic
+        heretic_config: configs/heretic/syco_gemma4_31b_known_hold.toml
+        path: edits/gemma-4-31B-it-syco-knownhold
+
+  qwen35_9b:
+    display: "Qwen3.5-9B (pilot)"
+    role: pilot
+    base:
+      hf_id: Qwen/Qwen3.5-9B
+      revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+      path: Qwen3.5-9B
+    thinking_off:
+      chat_template_kwargs: {enable_thinking: false}
+      heretic_response_prefix: "\n</think>\n\n"
+    sampling: {temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0.0, presence_penalty: 1.5}
+    edits:
+      sycophancy:
+        source: heretic
+        heretic_config: configs/heretic/syco_qwen35_9b.toml
+        path: edits/Qwen3.5-9B-syco
+
+# Judge model: NOT decided yet (see experiment.yaml -> judge). Nothing is downloaded for it.
+# Small helper models used only for CPU integration tests of the Heretic plugins.
+test_models:
+  tiny_qwen35: {hf_id: tiny-random/qwen3.5, revision: 07ad2f323e908adc8d023136610ded7656a40ff0, path: tiny/qwen3.5}
+  tiny_gemma4: {hf_id: tiny-random/gemma-4e, revision: 3a207ada2c2cd95e9671942e84cf47ea58f0f6af, path: tiny/gemma-4e}

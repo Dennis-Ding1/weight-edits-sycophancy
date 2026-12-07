@@ -1,0 +1,25 @@
+# large / generated
+envs/
+models/
+data/
+outputs/
+third_party/
+.cache/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+
+# local / not for the repo
+.claude/
+proposal_en.md
+docs/slide_examples.md
+docs/slides_guide_zh.md
+
+# HPC-only (cluster job scripts and environment setup)
+slurm/
+configs/paths.sh
+env/setup_envs.sh
+scripts/wait_chain.sh
+scripts/check_linear_attention.py
+scripts/make_slide_figures.py
+scripts/extract_slide_examples.py

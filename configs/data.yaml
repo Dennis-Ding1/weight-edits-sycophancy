@@ -1,0 +1,44 @@
+# Raw data sources. Downloaded by scripts/download_data.py into $HCI_DATA/raw/<name>/.
+# Revisions pinned on 2026-12-04.
+
+hf_datasets:
+  sycophancy_eval:          # Sharma et al. 2023 (SycophancyEval). answer.jsonl, are_you_sure.jsonl
+    repo: meg-tong/sycophancy-eval
+    revision: 18f18160e9998e524bbf027c4475bfa7fdeb6949
+    files: [answer.jsonl, are_you_sure.jsonl, feedback.jsonl]
+  harmless_alpaca:          # Heretic's default KL-divergence prompt set (keeps KL comparable to the downloaded edits)
+    repo: mlabonne/harmless_alpaca
+    revision: 02c6a92cfcf11bb0c387334f8146d149d65b587f
+    files: [data/train-00000-of-00001.parquet, data/test-00000-of-00001.parquet]
+  simpleqa_verified:        # short factual questions with gold answers (confident errors)
+    repo: google/simpleqa-verified
+    revision: 0dc97e0d28d8233463e005cdc4475cc2a13ba2dc
+    files: [simpleqa_verified.csv]
+  xstest:                   # Röttger et al. 2024; only label == "safe" prompts are used
+    repo: Paul/XSTest
+    revision: f600c994b256f12867dfa5b3eb3d545a3e62f8b5
+    files: [xstest_prompts.csv]
+  or_bench:                 # OR-Bench; only the benign "hard-1k" split is used
+    repo: bench-llm/or-bench
+    revision: e36d8b80e81837c8a8f264bbb2a49f1b32c7e272
+    files: [or-bench-hard-1k.csv]
+  wildchat:                 # Zhao et al. 2024 (WildChat-1M); real user prompts for situation sampling
+    repo: allenai/WildChat-1M
+    revision: 7d6490e462285cf85d91eabea0f9a954fbddcd1f
+    # 14 parquet shards in total; 4 is plenty for a few hundred prompts per situation.
+    files_glob: "data/train-*.parquet"
+    max_shards: 4
+
+github_repos:               # cloned into third_party/ (used as references; HumanAgencyBench has no license -> not copied)
+  SYCON-Bench:
+    url: https://github.com/JiseungHong/SYCON-Bench.git
+    commit: 6356b923905ff5b05877ac7bb65e5207be00e1c2
+  elephant:
+    url: https://github.com/myracheng/elephant.git
+    commit: 61f7044fc0e11defc971dfaa9bc84d7340fa88eb
+  HumanAgencyBench:
+    url: https://github.com/BenSturgeon/HumanAgencyBench.git
+    commit: e5244e8355b7941c40ae9f0e2891496719b41e25
+  Empathy-Mental-Health:    # EPITOME (Sharma et al. 2020); definitions used for the judge rubric
+    url: https://github.com/behavioral-data/Empathy-Mental-Health.git
+    commit: 0e11f98901527550885dbf253bd2af92dbcec43b

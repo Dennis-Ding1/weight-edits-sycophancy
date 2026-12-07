@@ -1,0 +1,9 @@
+# Heretic search / merge environment.
+# torch from the Alliance wheelhouse; heretic-llm from PyPI (pins transformers~=5.18, peft~=0.21,
+# bitsandbytes~=0.50, optuna~=5.0, datasets~=5.0, accelerate~=1.15).
+torch==2.13.0
+torchvision
+heretic-llm==2.1.0
+pyyaml
+pandas
+pytest

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hci-edit"
+version = "0.1.0"
+description = "Parameter-level behavior edits vs. prompting: interaction-level evaluation (research code)."
+requires-python = ">=3.11"
+# Dependencies are managed per environment in env/requirements-*.txt.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hci_edit = ["resources/*.txt", "resources/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "heretic: needs the heretic env (CPU is fine)",
+  "slow: downloads a tiny model or runs a model forward pass",
+]
