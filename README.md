@@ -194,6 +194,16 @@ python scripts/run_report.py --families qwen35_27b gemma4_31b                   
 
 Reports and tables go to `outputs/analysis/` (`twobytwo.csv`, `spillover.csv`, `refusal_everyday/`, ...).
 
+### 6. Paper figures (Fig. 3 and Fig. 4)
+
+```bash
+python scripts/paper_figure_data.py      # [eval] paired rates + 95% bootstrap CIs -> outputs/paper_figures/*.csv
+python scripts/make_paper_figures.py     # [eval] -> outputs/paper_figures/fig_pushback.pdf, fig_side_effects.pdf
+```
+
+`paper_figure_data.py` reads the judged outputs of steps 4 and 5 and checks its paired means against the reports.
+`make_paper_figures.py` uses matplotlib's pgf backend, so it needs `pdflatex` with the `libertine` package.
+
 ### Other edits mentioned in the paper
 
 - Direction ablation by projection (Sec. 6, "What did not work"; Qwen only):
