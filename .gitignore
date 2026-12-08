@@ -1,10 +1,10 @@
 # large / generated
-envs/
-models/
-data/
-outputs/
-third_party/
-.cache/
+/envs/
+/models/
+/data/
+/outputs/
+/third_party/
+/.cache/
 *.egg-info/
 __pycache__/
 .pytest_cache/
@@ -23,3 +23,12 @@ scripts/wait_chain.sh
 scripts/check_linear_attention.py
 scripts/make_slide_figures.py
 scripts/extract_slide_examples.py
+
+# not for the repo (paper sources, figure scripts, course/talk material)
+paper_draft/
+overleaf_CSC2524/
+scripts/make_paper_figures.py
+scripts/paper_figure_data.py
+scripts/probe_prompts.py
+docs/talk_script_en.md
+docs/class_papers_abstracts.md
