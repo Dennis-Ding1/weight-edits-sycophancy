@@ -45,7 +45,6 @@ src/hci_edit/
   analysis/             long table, spillover, 2x2 contrasts, statistics, case studies
 scripts/                stage-wise experiment scripts (exploration, steering check, pushback tests, judges, reports)
 tests/                  CPU tests (incl. a tiny end-to-end Heretic run)
-docs/                   development log and result summaries (see "Notes" below)
 ```
 
 ## Setup
@@ -172,8 +171,8 @@ Reports and tables go to `outputs/analysis/` (`twobytwo.csv`, `spillover.csv`, `
 
 - Direction ablation by projection (Sec. 6, "What did not work"; Qwen only):
   `python scripts/export_direction_ablation.py --family qwen35_27b --direction beh_forced --layer 32 --out models/edits/Qwen3.5-27B-syco-abl`
-- Earlier edit variants (`syco_*.toml`, `*_focus`, `*_known`) and the diagnostics in `scripts/diag_*.py` are
-  documented in `docs/exploration_2026-12-05.md`.
+- Earlier edit variants (`syco_*.toml`, `*_focus`, `*_known`) and the diagnostics in `scripts/diag_*.py` come from
+  the development runs; the paper uses only the `*_known_hold` edits.
 
 ## Chatting with a model
 
@@ -212,13 +211,6 @@ after professor pushback), maximizes agreement with a correct user, and minimize
 
 **Judges.** Cross-family local judges in FP8 (`judge.py --judge-family`, `scripts/judge_*.py`). Within-family
 contrasts share one judge; levels are not compared across families.
-
-## Notes
-
-`docs/` is the dated development record, kept as written: `exploration_2026-12-05.md` (log of every run and
-decision, including variants that were dropped), `summary_2026-12-05.md` (results overview; Chinese version
-`summary_2026-12-05_zh.md`) and `edit_pipeline_notes.md`. Some numbers there come from earlier protocols (for
-example a prefilled first answer); the paper reports the own-answer tests.
 
 ## Third-party material
 

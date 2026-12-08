@@ -32,3 +32,6 @@ scripts/paper_figure_data.py
 scripts/probe_prompts.py
 docs/talk_script_en.md
 docs/class_papers_abstracts.md
+
+# development notes (kept locally)
+docs/
